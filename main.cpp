@@ -8,14 +8,14 @@
 #include <limits>
 using namespace std;
 ifstream fin("date.txt");
-int nrMaxMateri, nrMaxNote=30, raspuns;
-char verity, materie[4];
+int nrMaxMateri, nrMaxNote=21, raspuns;
+char verity, materie[30];
 struct Materie
 {
-    char mat[4];
+    char mat[30];
     int ore;
-    int note[30];
-}v[30];
+    int note[21];
+}v[21];
 void logare()
 {
     cout<<"Bine ati venit!\nVa rugam sa introduceti numarul de materii\n(fara purtare)\n";
@@ -158,7 +158,7 @@ int nrNote(int arr[])
 }
 void mediaGenerala()
 {
-    int m[31];
+    int m[22];
     for(int i=0;i<nrMaxMateri;i++)
     {
         m[i]=round(medie(v[i].note));
@@ -189,7 +189,7 @@ void afisareMedii()
     mediaGenerala();
     cout<<"\n";
 }
-void marireaMediei(Materie arr[30])
+void marireaMediei(Materie arr[21])
 {
     cout<<"Nume materie: ";
     cin>>materie;
@@ -199,7 +199,7 @@ void marireaMediei(Materie arr[30])
             cout<<"Media dorita: ";
             float n;
             cin>>n;
-            int a[30], C;
+            int a[21], C;
             for(int j=0;j<nrMaxNote;j++)
                 a[j]=v[i].note[j];
             int b=nrNote(a);
@@ -224,14 +224,14 @@ void marireaMediei(Materie arr[30])
             cout<<"\n\n";
         }
 }
-void notaMax(Materie arr[30])
+void notaMax(Materie arr[21])
 {
     cout<<"Nume materie: ";
     cin>>materie;
     for(int i=0;i<nrMaxMateri;i++)
         if(!strcmp(materie, arr[i].mat))
         {
-            int b[30];
+            int b[21];
             for(int j=0;j<nrMaxNote;j++)
                 b[j]=arr[i].note[j];
             int aux=nrNote(b), C=1;
@@ -316,11 +316,11 @@ void modificareNote()
                 }break;
                 case 3:
                 {
-                    char note[88];
+                    char note[45];
                     cout<<"Notele: ";
                     if(cin.peek()=='\n')
                         cin.ignore();
-                    cin.getline(note, 88);
+                    cin.getline(note, 45);
                     stringstream ss(note);
                     int x, j=0;
                     while(ss>>x && j<nrMaxNote-1)
@@ -374,7 +374,7 @@ int main()
             case 3:marireaMediei(v);break;
             case 4:notaMax(v);break;
             case 5:modificareNote();break;
-            case 6:golireFisier("date.txt");cout<<"Toate datele corupte au fost sterse\nInchidere terminal\n";this_thread::sleep_for(chrono::seconds(2));return 0;
+            case 6:golireFisier("date.txt");cout<<"Toate datele corupte au fost sterse\nInchidere terminal\n";this_thread::sleep_for(chrono::seconds(3));return 0;
             case 7:backup();cout<<"Back-up creat\n\n";break;
             case 8:golireFisier("date.txt");golireFisier("backup.txt");cout<<"resetare\n";this_thread::sleep_for(chrono::seconds(3));cout<<"Inchidere terminal\n";this_thread::sleep_for(chrono::seconds(2));return 0;
             default:cout<<"eroare: valoare gresita introdusa\n\n";break;
