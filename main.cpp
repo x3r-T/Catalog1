@@ -8,38 +8,71 @@
 #include <limits>
 using namespace std;
 ifstream fin("date.txt");
-int nrMaxMateri, nrMaxNote=21, raspuns;
-char verity, materie[30];
+int nrMaxMateri, nrMaxNote=20, raspuns;
+char verity, materie[4], daNu;
 struct Materie
 {
-    char mat[30];
+    char mat[4];
     int ore;
-    int note[21];
-}v[21];
+    int note[20];
+}v[33];
 void logare()
-{
-    cout<<"Bine ati venit!\nVa rugam sa introduceti numarul de materii\n(fara purtare)\n";
-    cin>>nrMaxMateri;
-    cout<<"Introduceti pe rand numele materiei ce virgula intre ele\n";
-    if(cin.peek()=='\n')
-        cin.ignore();
-    char materie[256];
-    cin.getline(materie, 256);
-    char* x=strtok(materie, ",;:");
-    int i=0;
-    while(i<nrMaxMateri && x!=nullptr)
+{// Daca apare problema la toate cout-urile, ignora
+    cout<<"Bine ai venit!\nTe rog sa selectezi materiile:\n";
+    const char listaMaterii[32][4]={"ROM", "MAT", "CHI", "FIZ", "INF", "TIC", "IST", "BIO", "GEO", "EDS", "LOG", "PSI", "EDA", "ECO", "FIL", "ENG", "FRA", "GER", "ESP", "ITA", "RUS", "MAG", "UKR", "LAT", "ETP", "HOL", "MIN", "EDP", "EDM", "EDF", "REL", "OPT"};
+    nrMaxMateri=0;
+    for(int i=0;i<32;i++)
     {
-        while(*x==' ')
-            x++;
-        strcpy(v[i].mat, x);
-        i++;
-        x=strtok(nullptr, ",;:");
+        cout<<listaMaterii[i];
+        switch(i)
+        {
+            case 0:cout<<"-Romana[Y/n] ";break;
+            case 1:cout<<"-Matematica[Y/n] ";break;
+            case 2:cout<<"-Chimie[Y/n] ";break;
+            case 3:cout<<"-Fizica[Y/n] ";break;
+            case 4:cout<<"-Informatica[Y/n] ";break;
+            case 5:cout<<"-Tehnologia informatiei si comunicatiilor[Y/n] ";break;
+            case 6:cout<<"-Istorie[Y/n] ";break;
+            case 7:cout<<"-Biologie[Y/n] ";break;
+            case 8:cout<<"-Geografie[Y/n] ";break;
+            case 9:cout<<"-Ed. Sociala[Y/n] ";break;
+            case 10:cout<<"-Logica[Y/n] ";break;
+            case 11:cout<<"-Psihologie[Y/n] ";break;
+            case 12:cout<<"-Ed. Antreprenoriala[Y/n] ";break;
+            case 13:cout<<"-Economie[Y/n] ";break;
+            case 14:cout<<"-Filosofie[Y/n] ";break;
+            case 15:cout<<"-Engleza[Y/n] ";break;
+            case 16:cout<<"-Franceza[Y/n] ";break;
+            case 17:cout<<"-Germana[Y/n] ";break;
+            case 18:cout<<"-Spaniola[Y/n] ";break;
+            case 19:cout<<"-Italiana[Y/n] ";break;
+            case 20:cout<<"-Rusa[Y/n] ";break;
+            case 21:cout<<"-Maghiara[Y/n] ";break;
+            case 22:cout<<"-Ucraineana[Y/n] ";break;
+            case 23:cout<<"-Latina[Y/n] ";break;
+            case 24:cout<<"-Ed. tehnologica si aplicatii practice (ETAP)[Y/n] ";break;
+            case 25:cout<<"-Istoria evreilor/holocaustului[Y/n] ";break;
+            case 26:cout<<"-Istoria minoritatilor[Y/n] ";break;
+            case 27:cout<<"-Ed. plastica (Desen)[Y/n] ";break;
+            case 28:cout<<"-Ed. muzicala (Muzica)[Y/n] ";break;
+            case 29:cout<<"-Ed. fizica (Sport)[Y/n] ";break;
+            case 30:cout<<"-Religie[Y/n] ";break;
+            case 31:cout<<"-Optional[Y/n] ";break;
+        }
+        cin>>daNu;
+        if(tolower(daNu)=='y')
+        {
+            strcpy(v[nrMaxMateri].mat, listaMaterii[i]);
+            cout<<"Numarul de ore pe saptamana: ";
+            cin>>v[nrMaxMateri].ore;
+            v[nrMaxMateri].note[0]=0;
+            nrMaxMateri++;
+        }
     }
-    strcpy(v[nrMaxMateri].mat, "Pur");
-    cout<<"Introduceti pe rand numarul de ore pe saptamana la fiecare materie\n";
-    for(int i=0;i<nrMaxMateri;i++)
-        cin>>v[i].ore;
+    cout<<"PUR-Purtare\n";
+    strcpy(v[nrMaxMateri].mat, "PUR");
     v[nrMaxMateri].ore=2;
+    v[nrMaxMateri].note[0]=0;
     nrMaxMateri++;
     fin.close();
     ofstream fout("backup.txt");
@@ -49,7 +82,10 @@ void logare()
     fout.close();
     fin.close();
     fin.open("date.txt");
-    cout<<"Materile au fost salvate in fisier\nAcum va puteti introduce notele\nVa multumim!\n\n";
+    this_thread::sleep_for(chrono::seconds(2));
+    cout<<"Materile au fost salvate in fisier\n";
+    this_thread::sleep_for(chrono::seconds(2));
+    cout<<"Back-up a fost facut\nAcum poti introduce notele\nMultumesc!\n\n";
 }
 void citire()
 {
@@ -141,11 +177,13 @@ void afisareNote()
 float medie(int arr[])
 {
     float s=0;
-    for(int i=0;i<nrMaxNote;i++)
+    int i;
+    for(i=0;i<nrMaxNote;i++)
         if(arr[i]!=0)
             s+=arr[i];
         else
-            return round(s/i*100)/100;
+            break;
+    return round(s/i*100)/100;
 }
 int nrNote(int arr[])
 {
@@ -154,11 +192,12 @@ int nrNote(int arr[])
         if(arr[i]!=0)
             C++;
         else
-            return C;
+            break;
+    return C;
 }
 void mediaGenerala()
 {
-    int m[22];
+    int m[34];
     for(int i=0;i<nrMaxMateri;i++)
     {
         m[i]=round(medie(v[i].note));
@@ -189,17 +228,19 @@ void afisareMedii()
     mediaGenerala();
     cout<<"\n";
 }
-void marireaMediei(Materie arr[21])
+void marireaMediei(Materie arr[33])
 {
     cout<<"Nume materie: ";
     cin>>materie;
+    for(int i=0;i<4;i++)
+        materie[i]=toupper(materie[i]);
     for(int i=0;i<nrMaxMateri;i++)
         if(!strcmp(materie, arr[i].mat))
         {
             cout<<"Media dorita: ";
             float n;
             cin>>n;
-            int a[21], C;
+            int a[33], C;
             for(int j=0;j<nrMaxNote;j++)
                 a[j]=v[i].note[j];
             int b=nrNote(a);
@@ -224,14 +265,16 @@ void marireaMediei(Materie arr[21])
             cout<<"\n\n";
         }
 }
-void notaMax(Materie arr[21])
+void notaMax(Materie arr[33])
 {
     cout<<"Nume materie: ";
     cin>>materie;
+    for(int i=0;i<4;i++)
+        materie[i]=toupper(materie[i]);
     for(int i=0;i<nrMaxMateri;i++)
         if(!strcmp(materie, arr[i].mat))
         {
-            int b[21];
+            int b[33];
             for(int j=0;j<nrMaxNote;j++)
                 b[j]=arr[i].note[j];
             int aux=nrNote(b), C=1;
@@ -259,6 +302,8 @@ void modificareNote()
     ofstream fout("date.txt");
     cout<<"Materia: ";
     cin>>materie;
+    for(int i=0;i<4;i++)
+        materie[i]=toupper(materie[i]);
     fout<<"1\n"<<nrMaxMateri<<"\n";
     for(int i=0;i<nrMaxMateri;i++)
         if(strcmp(materie, v[i].mat)!=0)
@@ -316,11 +361,11 @@ void modificareNote()
                 }break;
                 case 3:
                 {
-                    char note[45];
+                    char note[60];
                     cout<<"Notele: ";
                     if(cin.peek()=='\n')
                         cin.ignore();
-                    cin.getline(note, 45);
+                    cin.getline(note, 60);
                     stringstream ss(note);
                     int x, j=0;
                     while(ss>>x && j<nrMaxNote-1)
@@ -352,7 +397,8 @@ void modificareNote()
 }
 int main()
 {
-    cout<<"Catalog Digital v1.0.0\nFacut de Sergiu\n\n";
+    cout<<"Catalog Digital v1.1.0\nFacut de xerty\n\n";
+    this_thread::sleep_for(chrono::seconds(1));
     citire();
     while(true)
     {
@@ -374,7 +420,7 @@ int main()
             case 3:marireaMediei(v);break;
             case 4:notaMax(v);break;
             case 5:modificareNote();break;
-            case 6:golireFisier("date.txt");cout<<"Toate datele corupte au fost sterse\nInchidere terminal\n";this_thread::sleep_for(chrono::seconds(3));return 0;
+            case 6:golireFisier("date.txt");cout<<"Toate datele corupte au fost sterse\n";this_thread::sleep_for(chrono::seconds(1));cout<<"Inchidere terminal\n";this_thread::sleep_for(chrono::seconds(2));return 0;
             case 7:backup();cout<<"Back-up creat\n\n";break;
             case 8:golireFisier("date.txt");golireFisier("backup.txt");cout<<"resetare\n";this_thread::sleep_for(chrono::seconds(3));cout<<"Inchidere terminal\n";this_thread::sleep_for(chrono::seconds(2));return 0;
             default:cout<<"eroare: valoare gresita introdusa\n\n";break;
