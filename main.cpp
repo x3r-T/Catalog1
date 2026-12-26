@@ -10,6 +10,7 @@ using namespace std;
 ifstream fin("date.txt");
 int nrMaxMateri, nrMaxNote=20, raspuns;
 char verity, materie[4], daNu;
+bool gasit;
 struct Materie
 {
     char mat[4];
@@ -216,12 +217,12 @@ void afisareMedii()
         {
             cout<<medie(v[i].note);
             if(v[i].ore+3<=nrNote(v[i].note))
-                cout<<" Medie incheiata";
+                cout<<" (Medie incheiata)";
         }
         else
             cout<<"-";
         if(medie(v[i].note)<5)
-            cout<<" Ai grija sa rezolvi asta!";
+            cout<<" (Ai grija sa rezolvi asta!)";
         cout<<"\n";
     }
     cout<<"Media generala: ";
@@ -234,12 +235,20 @@ void marireaMediei(Materie arr[33])
     cin>>materie;
     for(int i=0;i<4;i++)
         materie[i]=toupper(materie[i]);
+    gasit=false;
     for(int i=0;i<nrMaxMateri;i++)
         if(!strcmp(materie, arr[i].mat))
         {
+            gasit=true;
             cout<<"Media dorita: ";
             float n;
             cin>>n;
+            if(n<1 || n>10)
+            {
+                cout<<"eroare: valoare gresita introdusa\n\n";
+                marireaMediei(v);
+                break;
+            }
             int a[33], C;
             for(int j=0;j<nrMaxNote;j++)
                 a[j]=v[i].note[j];
@@ -264,6 +273,11 @@ void marireaMediei(Materie arr[33])
                     cout<<a[j]<<" ";
             cout<<"\n\n";
         }
+    if(!gasit)
+    {
+        cout<<"eroare: materia nu exista\n\n";
+        marireaMediei(v);
+    }
 }
 void notaMax(Materie arr[33])
 {
@@ -271,9 +285,11 @@ void notaMax(Materie arr[33])
     cin>>materie;
     for(int i=0;i<4;i++)
         materie[i]=toupper(materie[i]);
+    gasit=false;
     for(int i=0;i<nrMaxMateri;i++)
         if(!strcmp(materie, arr[i].mat))
         {
+            gasit=true;
             int b[33];
             for(int j=0;j<nrMaxNote;j++)
                 b[j]=arr[i].note[j];
@@ -291,6 +307,11 @@ void notaMax(Materie arr[33])
                 }
             }
         }
+    if(!gasit)
+    {
+        cout<<"eroare: materia nu exista\n\n";
+        notaMax(v);
+    }
 }
 void modificareNote()
 {
@@ -304,6 +325,7 @@ void modificareNote()
     cin>>materie;
     for(int i=0;i<4;i++)
         materie[i]=toupper(materie[i]);
+    gasit=false;
     fout<<"1\n"<<nrMaxMateri<<"\n";
     for(int i=0;i<nrMaxMateri;i++)
         if(strcmp(materie, v[i].mat)!=0)
@@ -319,6 +341,7 @@ void modificareNote()
         }
         else
         {
+            gasit=true;
             fout<<v[i].mat<<" "<<v[i].ore<<"\n";
             switch(raspuns)
             {
@@ -343,7 +366,7 @@ void modificareNote()
                         else
                             fout<<v[i].note[j]<<" ";
                     fout<<"\n";
-                    cout<<"Nota a fost adaugata\n! Fisierul trebuie updatat !\n\n";
+                    cout<<"Nota a fost adaugata\n\n";
                 }break;
                 case 2:
                 {
@@ -357,7 +380,7 @@ void modificareNote()
                         else
                             fout<<v[i].note[j]<<" ";
                     fout<<"\n";
-                    cout<<"Ultima nota a fost stearsa\n! Fisierul trebuie updatat !\n\n";
+                    cout<<"Ultima nota a fost stearsa\n\n";
                 }break;
                 case 3:
                 {
@@ -387,17 +410,22 @@ void modificareNote()
                         fout<<v[i].note[k]<<" ";
                     }
                     fout<<"0 \n";
-                    cout<<"Notele au fost modificate\n! Fisierul trebuie updatat !\n\n";
+                    cout<<"Notele au fost modificate\n\n";
                 }break;
-                default:cout<<"eroare: valoare gresita introdusa\n\n";break;
+                default:cout<<"eroare: valoare gresita introdusa\n\n";modificareNote();break;
             }
         }
+    if(!gasit)
+    {
+        cout<<"eroare: materia nu exista\n\n";
+        modificareNote();
+    }
     fout.close();
     fin.open("date.txt");
 }
 int main()
 {
-    cout<<"Catalog Digital v1.1.0\nFacut de xerty\n\n";
+    cout<<"Catalog Digital v1.1.1\nFacut de xerty\n\n";
     this_thread::sleep_for(chrono::seconds(1));
     citire();
     while(true)
