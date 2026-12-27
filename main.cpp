@@ -8,21 +8,21 @@
 #include <limits>
 using namespace std;
 ifstream fin("date.txt");
-int nrMaxMateri, nrMaxNote=20, raspuns;
+int nrMaterii, raspuns;
+const int nrMaxMaterii=33, nrMaxNote=20;
 char verity, materie[4], daNu;
-bool gasit;
 struct Materie
 {
     char mat[4];
     int ore;
-    int note[20];
-}v[33];
-void logare()
+    int note[nrMaxNote];
+}v[nrMaxMaterii];
+void signing()
 {// Daca apare problema la toate cout-urile, ignora
     cout<<"Bine ai venit!\nTe rog sa selectezi materiile:\n";
-    const char listaMaterii[32][4]={"ROM", "MAT", "CHI", "FIZ", "INF", "TIC", "IST", "BIO", "GEO", "EDS", "LOG", "PSI", "EDA", "ECO", "FIL", "ENG", "FRA", "GER", "ESP", "ITA", "RUS", "MAG", "UKR", "LAT", "ETP", "HOL", "MIN", "EDP", "EDM", "EDF", "REL", "OPT"};
-    nrMaxMateri=0;
-    for(int i=0;i<32;i++)
+    const char listaMaterii[nrMaxMaterii-1][4]={"ROM", "MAT", "CHI", "FIZ", "INF", "TIC", "IST", "BIO", "GEO", "EDS", "LOG", "PSI", "EDA", "ECO", "FIL", "ENG", "FRA", "GER", "ESP", "ITA", "RUS", "MAG", "UKR", "LAT", "ETP", "HOL", "MIN", "EDP", "EDM", "EDF", "REL", "OPT"};
+    nrMaterii=0;
+    for(int i=0;i<nrMaxMaterii-1;i++)
     {
         cout<<listaMaterii[i];
         switch(i)
@@ -63,22 +63,22 @@ void logare()
         cin>>daNu;
         if(tolower(daNu)=='y')
         {
-            strcpy(v[nrMaxMateri].mat, listaMaterii[i]);
+            strcpy(v[nrMaterii].mat, listaMaterii[i]);
             cout<<"Numarul de ore pe saptamana: ";
-            cin>>v[nrMaxMateri].ore;
-            v[nrMaxMateri].note[0]=0;
-            nrMaxMateri++;
+            cin>>v[nrMaterii].ore;
+            v[nrMaterii].note[0]=0;
+            nrMaterii++;
         }
     }
     cout<<"PUR-Purtare\n";
-    strcpy(v[nrMaxMateri].mat, "PUR");
-    v[nrMaxMateri].ore=2;
-    v[nrMaxMateri].note[0]=0;
-    nrMaxMateri++;
+    strcpy(v[nrMaterii].mat, "PUR");
+    v[nrMaterii].ore=2;
+    v[nrMaterii].note[0]=0;
+    nrMaterii++;
     fin.close();
     ofstream fout("backup.txt");
-    fout<<"1\n"<<nrMaxMateri<<"\n";
-    for(int i=0;i<nrMaxMateri;i++)
+    fout<<"1\n"<<nrMaterii<<"\n";
+    for(int i=0;i<nrMaterii;i++)
         fout<<v[i].mat<<" "<<v[i].ore<<"\n"<<"0 \n";
     fout.close();
     fin.close();
@@ -99,13 +99,13 @@ void citire()
         fin>>verity;
         if(verity!='1')
         {
-            logare();
+            signing();
             citire();
         }
         refaDate=true;
     }
-    fin>>nrMaxMateri;
-    for(int i=0;i<nrMaxMateri;i++)
+    fin>>nrMaterii;
+    for(int i=0;i<nrMaterii;i++)
     {
         fin>>v[i].mat>>v[i].ore;
         for(int j=0;j<nrMaxNote;j++)
@@ -118,8 +118,8 @@ void citire()
     if(refaDate)
     {
         ofstream fout("date.txt");
-        fout<<verity<<"\n"<<nrMaxMateri<<"\n";
-        for(int i=0;i<nrMaxMateri;i++)
+        fout<<verity<<"\n"<<nrMaterii<<"\n";
+        for(int i=0;i<nrMaterii;i++)
         {
             fout<<v[i].mat<<" "<<v[i].ore<<"\n";
             for(int j=0;j<nrMaxNote;j++)
@@ -135,8 +135,8 @@ void citire()
 void backup()
 {
     ofstream fout("backup.txt");
-    fout<<verity<<"\n"<<nrMaxMateri<<"\n";
-    for(int i=0;i<nrMaxMateri;i++)
+    fout<<verity<<"\n"<<nrMaterii<<"\n";
+    for(int i=0;i<nrMaterii;i++)
     {
         fout<<v[i].mat<<" "<<v[i].ore<<"\n";
         for(int j=0;j<nrMaxNote;j++)
@@ -158,7 +158,7 @@ void golireFisier(const char fisier[])
 }
 void afisareNote()
 {
-    for(int i=0;i<nrMaxMateri;i++)
+    for(int i=0;i<nrMaterii;i++)
     {
         cout<<v[i].mat<<": ";
         for(int j=0;j<nrMaxNote;j++)
@@ -198,19 +198,19 @@ int nrNote(int arr[])
 }
 void mediaGenerala()
 {
-    int m[34];
-    for(int i=0;i<nrMaxMateri;i++)
+    int m[nrMaxMaterii+1];
+    for(int i=0;i<nrMaterii;i++)
     {
         m[i]=round(medie(v[i].note));
         if(v[i].note[0]==0)
             m[i]=10;
     }
-    m[nrMaxMateri]=0;
+    m[nrMaterii]=0;
     cout<<medie(m)<<"\n";
 }
 void afisareMedii()
 {
-    for(int i=0;i<nrMaxMateri;i++)
+    for(int i=0;i<nrMaterii;i++)
     {
         cout<<"Media "<<v[i].mat<<": ";
         if(v[i].note[0]!=0)
@@ -229,14 +229,14 @@ void afisareMedii()
     mediaGenerala();
     cout<<"\n";
 }
-void marireaMediei(Materie arr[33])
+void marireaMediei(Materie arr[])
 {
     cout<<"Nume materie: ";
     cin>>materie;
     for(int i=0;i<4;i++)
         materie[i]=toupper(materie[i]);
-    gasit=false;
-    for(int i=0;i<nrMaxMateri;i++)
+    bool gasit=false;
+    for(int i=0;i<nrMaterii;i++)
         if(!strcmp(materie, arr[i].mat))
         {
             gasit=true;
@@ -249,7 +249,7 @@ void marireaMediei(Materie arr[33])
                 marireaMediei(v);
                 break;
             }
-            int a[33], C;
+            int a[nrMaxMaterii], C;
             for(int j=0;j<nrMaxNote;j++)
                 a[j]=v[i].note[j];
             int b=nrNote(a);
@@ -279,18 +279,18 @@ void marireaMediei(Materie arr[33])
         marireaMediei(v);
     }
 }
-void notaMax(Materie arr[33])
+void notaMax(Materie arr[])
 {
     cout<<"Nume materie: ";
     cin>>materie;
     for(int i=0;i<4;i++)
         materie[i]=toupper(materie[i]);
-    gasit=false;
-    for(int i=0;i<nrMaxMateri;i++)
+    bool gasit=false;
+    for(int i=0;i<nrMaterii;i++)
         if(!strcmp(materie, arr[i].mat))
         {
             gasit=true;
-            int b[33];
+            int b[nrMaxMaterii];
             for(int j=0;j<nrMaxNote;j++)
                 b[j]=arr[i].note[j];
             int aux=nrNote(b), C=1;
@@ -325,9 +325,9 @@ void modificareNote()
     cin>>materie;
     for(int i=0;i<4;i++)
         materie[i]=toupper(materie[i]);
-    gasit=false;
-    fout<<"1\n"<<nrMaxMateri<<"\n";
-    for(int i=0;i<nrMaxMateri;i++)
+    bool gasit=false;
+    fout<<"1\n"<<nrMaterii<<"\n";
+    for(int i=0;i<nrMaterii;i++)
         if(strcmp(materie, v[i].mat)!=0)
         {
             fout<<v[i].mat<<" "<<v[i].ore<<"\n";
@@ -425,7 +425,7 @@ void modificareNote()
 }
 int main()
 {
-    cout<<"Catalog Digital v1.1.1\nFacut de xerty\n\n";
+    cout<<"Catalog Digital v1.1.1\nFacut de Sergiu\n\n";
     this_thread::sleep_for(chrono::seconds(1));
     citire();
     while(true)
