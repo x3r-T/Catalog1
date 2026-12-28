@@ -425,7 +425,7 @@ void modificareNote()
 }
 int main()
 {
-    cout<<"Catalog Digital v1.1.1\nFacut de Sergiu\n\n";
+    cout<<"Catalog Digital v1.1.1\nFacut de xerty\n\n";
     this_thread::sleep_for(chrono::seconds(1));
     citire();
     while(true)
