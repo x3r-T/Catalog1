@@ -9,7 +9,7 @@
 using namespace std;
 ifstream fin("date.txt");
 int nrMaterii, raspuns;
-const int nrMaxMaterii=33, nrMaxNote=20;
+const int nrMaxMaterii=103, nrMaxNote=20;
 char verity, materie[4], daNu;
 struct Materie
 {
@@ -19,55 +19,129 @@ struct Materie
 }v[nrMaxMaterii];
 void signing()
 {// Daca apare problema la toate cout-urile, ignora
-    cout<<"Bine ai venit!\nTe rog sa selectezi materiile:\n";
-    const char listaMaterii[nrMaxMaterii-1][4]={"ROM", "MAT", "CHI", "FIZ", "INF", "TIC", "IST", "BIO", "GEO", "EDS", "LOG", "PSI", "EDA", "ECO", "FIL", "ENG", "FRA", "GER", "ESP", "ITA", "RUS", "MAG", "UKR", "LAT", "ETP", "HOL", "MIN", "EDP", "EDM", "EDF", "REL", "OPT"};
+    cout<<"Bine ai venit!\nTe rog sa selectezi materiile (va dura mult, fi foarte atent):\n";
+    struct {
+        char cod[4];
+        const char* nume;
+    }listaMaterii[nrMaxMaterii-1]={
+        {"ROM", "Romana"},
+        {"LAT", "Latina"},
+        {"ENG", "Engleza"},
+        {"FRN", "Franceza"},
+        {"GER", "Germana"},
+        {"ESP", "Spaniola"},
+        {"ITA", "Italiana"},
+        {"RUS", "Rusa"},
+        {"MAG", "Maghiara"},
+        {"JPN", "Japoneza"},
+        {"CHN", "Chineza"},
+        {"TRK", "Turca"},
+        {"LUS", "Literatura universala / studii culturale"},
+        {"MAT", "Matematica (inclusiv extinsa / aplicata)"},
+        {"INF", "Informatica"},
+        {"TIC", "Tehnologia informatiei si comunicatiilor"},
+        {"FIZ", "Fizica"},
+        {"CHI", "Chimie"},
+        {"BIO", "Biologie"},
+        {"ECL", "Ecologie / Protectia mediului"},
+        {"IST", "Istorie (inclusiv universala / tematica)"},
+        {"HOL", "Istoria evreilor / Holocaustului"},
+        {"MIN", "Istoria minoritatilor"},
+        {"GEO", "Geografie"},
+        {"LOG", "Logica, argumentare si comunicare"},
+        {"PSI", "Psihologie"},
+        {"SOC", "Sociologie"},
+        {"EDC", "Educatie civica / Studii sociale"},
+        {"EDS", "Ed. sociala"},
+        {"FIL", "Filosofie"},
+        {"EDP", "Ed. plastica / Desen"},
+        {"EDM", "Ed. muzicala / Muzica"},
+        {"EDF", "Ed. fizica / Sport"},
+        {"EDT", "Ed. tehnologica si aplicatii practice (ETAP)"},
+        {"EDA", "Ed. antreprenoriala"},
+        {"ECO", "Economie / Economie aplicata"},
+        {"CTB", "Contabilitate"},
+        {"FIN", "Finante"},
+        {"MKT", "Marketing"},
+        {"MNG", "Management / Management hotelier"},
+        {"LGC", "Legislatie comerciala"},
+        {"TCM", "Tehnici comerciale / Merceologie"},
+        {"TPC", "Tehnologia preparatelor culinare"},
+        {"AIG", "Anatomie, igiena si tehnici de ingrijire corporala"},
+        {"MEC", "Mecanica"},
+        {"MCN", "Materiale de constructii"},
+        {"DTC", "Desen tehnic / CAD"},
+        {"ELT", "Electrotehnica"},
+        {"ELA", "Electronica si automatizari"},
+        {"ENR", "Energetica"},
+        {"TRN", "Transporturi"},
+        {"TLC", "Telecomunicatii"},
+        {"PMD", "Productie media"},
+        {"TPL", "Tehnici poligrafice"},
+        {"SLV", "Silvicultura"},
+        {"AGR", "Agricultura"},
+        {"HRT", "Horticultura"},
+        {"INA", "Industrie alimentara"},
+        {"PDL", "Pedologie"},
+        {"PRM", "Controlul calitatii"},
+        {"IPR", "Instruire practica / Practica de specialitate"},
+        {"INS", "Instrument principal / Canto"},
+        {"TSD", "Teorie-solfegiu-dicteu"},
+        {"ARM", "Armonie"},
+        {"IMU", "Istoria muzicii"},
+        {"ACI", "Ansamblu coral / instrumental"},
+        {"PCT", "Pictura"},
+        {"SCP", "Sculptura"},
+        {"GRF", "Grafica"},
+        {"DGN", "Design"},
+        {"IAR", "Istoria artelor"},
+        {"STF", "Studiul formei"},
+        {"PAR", "Proiectare de arhitectura"},
+        {"PRS", "Perspectiva / Reprezentari"},
+        {"TIR", "Tehnici de investigare si restaurare / Chimie aplicata restaurarii"},
+        {"DCL", "Dans clasic / Dans contemporan"},
+        {"RPR", "Repertoriu"},
+        {"AAD", "Anatomie aplicata dansului"},
+        {"AAC", "Arta actorului"},
+        {"VRS", "Vorbire scenica / Miscare scenica"},
+        {"IMP", "Improvizatie"},
+        {"ITH", "Istoria teatrului"},
+        {"PSE", "Psihologie educationala"},
+        {"PDG", "Pedagogie"},
+        {"DDS", "Didactica de specialitate / Metodici"},
+        {"ELC", "Elemente de comunicare"},
+        {"PRP", "Practica pedagogica"},
+        {"TMS", "Teorie si metodica sportiva"},
+        {"PGS", "Pregatire sportiva (ramura de sport)"},
+        {"AFE", "Anatomie / Fiziologia efortului"},
+        {"BMC", "Biomecanica"},
+        {"ARB", "Arbitraj / Regulamente sportive"},
+        {"REL", "Religie"},
+        {"DGM", "Dogmatica"},
+        {"MRL", "Morala"},
+        {"ISB", "Istorie bisericeasca"},
+        {"LTG", "Liturgica"},
+        {"LBL", "Limbi biblice / liturgice"},
+        {"INM", "Instructie militara"},
+        {"RGM", "Regulamente militare"},
+        {"EFM", "Educatie fizica militara"},
+        {"OPT", "Optional"}
+    };
     nrMaterii=0;
+    this_thread::sleep_for(chrono::seconds(2));
     for(int i=0;i<nrMaxMaterii-1;i++)
     {
-        cout<<listaMaterii[i];
-        switch(i)
-        {
-            case 0:cout<<"-Romana[Y/n] ";break;
-            case 1:cout<<"-Matematica[Y/n] ";break;
-            case 2:cout<<"-Chimie[Y/n] ";break;
-            case 3:cout<<"-Fizica[Y/n] ";break;
-            case 4:cout<<"-Informatica[Y/n] ";break;
-            case 5:cout<<"-Tehnologia informatiei si comunicatiilor[Y/n] ";break;
-            case 6:cout<<"-Istorie[Y/n] ";break;
-            case 7:cout<<"-Biologie[Y/n] ";break;
-            case 8:cout<<"-Geografie[Y/n] ";break;
-            case 9:cout<<"-Ed. Sociala[Y/n] ";break;
-            case 10:cout<<"-Logica[Y/n] ";break;
-            case 11:cout<<"-Psihologie[Y/n] ";break;
-            case 12:cout<<"-Ed. Antreprenoriala[Y/n] ";break;
-            case 13:cout<<"-Economie[Y/n] ";break;
-            case 14:cout<<"-Filosofie[Y/n] ";break;
-            case 15:cout<<"-Engleza[Y/n] ";break;
-            case 16:cout<<"-Franceza[Y/n] ";break;
-            case 17:cout<<"-Germana[Y/n] ";break;
-            case 18:cout<<"-Spaniola[Y/n] ";break;
-            case 19:cout<<"-Italiana[Y/n] ";break;
-            case 20:cout<<"-Rusa[Y/n] ";break;
-            case 21:cout<<"-Maghiara[Y/n] ";break;
-            case 22:cout<<"-Ucraineana[Y/n] ";break;
-            case 23:cout<<"-Latina[Y/n] ";break;
-            case 24:cout<<"-Ed. tehnologica si aplicatii practice (ETAP)[Y/n] ";break;
-            case 25:cout<<"-Istoria evreilor/holocaustului[Y/n] ";break;
-            case 26:cout<<"-Istoria minoritatilor[Y/n] ";break;
-            case 27:cout<<"-Ed. plastica (Desen)[Y/n] ";break;
-            case 28:cout<<"-Ed. muzicala (Muzica)[Y/n] ";break;
-            case 29:cout<<"-Ed. fizica (Sport)[Y/n] ";break;
-            case 30:cout<<"-Religie[Y/n] ";break;
-            case 31:cout<<"-Optional[Y/n] ";break;
-        }
+        cout<<listaMaterii[i].cod<<"-"<<listaMaterii[i].nume<<"[Y/n] ";
         cin>>daNu;
         if(tolower(daNu)=='y')
         {
-            strcpy(v[nrMaterii].mat, listaMaterii[i]);
+            strcpy(v[nrMaterii].mat, listaMaterii[i].cod);
             cout<<"Numarul de ore pe saptamana: ";
             cin>>v[nrMaterii].ore;
             v[nrMaterii].note[0]=0;
             nrMaterii++;
+            for(int i=0;i<5;i++) {cout<<".";this_thread::sleep_for(chrono::milliseconds(200));}
+            cout<<"\n";
         }
     }
     cout<<"PUR-Purtare\n";
@@ -81,12 +155,14 @@ void signing()
     for(int i=0;i<nrMaterii;i++)
         fout<<v[i].mat<<" "<<v[i].ore<<"\n"<<"0 \n";
     fout.close();
-    fin.close();
     fin.open("date.txt");
+    for(int i=0;i<5;i++) {cout<<".";this_thread::sleep_for(chrono::milliseconds(500));}
+    cout<<"\nMaterile au fost salvate in fisier\n";
+    for(int i=0;i<5;i++) {cout<<".";this_thread::sleep_for(chrono::milliseconds(500));}
+    cout<<"\nBackup a fost facut\n";
     this_thread::sleep_for(chrono::seconds(2));
-    cout<<"Materile au fost salvate in fisier\n";
+    cout<<"Acum poti introduce notele\nMultumesc!\n\n";
     this_thread::sleep_for(chrono::seconds(2));
-    cout<<"Back-up a fost facut\nAcum poti introduce notele\nMultumesc!\n\n";
 }
 void citire()
 {
@@ -393,7 +469,6 @@ void modificareNote()
                     int x, j=0;
                     while(ss>>x && j<nrMaxNote-1)
                     {
-
                         v[i].note[j]=x;
                         j++;
                         if(x<1 || x>10)
@@ -425,7 +500,7 @@ void modificareNote()
 }
 int main()
 {
-    cout<<"Catalog Digital v1.1.1\nFacut de xerty\n\n";
+    cout<<"Catalog Digital v1.1.2\nFacut de xerty\n\n";
     this_thread::sleep_for(chrono::seconds(1));
     citire();
     while(true)
@@ -436,9 +511,9 @@ int main()
         cout<<"3. Marirea mediei\n";
         cout<<"4. Nota minima pentru a nu schimba media\n";
         cout<<"5. Modifica notele\n";
-        cout<<"6. Golire date corupte\n";
+        cout<<"6. Stergere datelor corupte\n";
         cout<<"7. Creeaza backup\n";
-        cout<<"8. Stergere date\n";
+        cout<<"8. Stergerea tuturor datelor\n";
         cin>>raspuns;
         switch(raspuns)
         {
@@ -448,9 +523,9 @@ int main()
             case 3:marireaMediei(v);break;
             case 4:notaMax(v);break;
             case 5:modificareNote();break;
-            case 6:golireFisier("date.txt");cout<<"Toate datele corupte au fost sterse\n";this_thread::sleep_for(chrono::seconds(1));cout<<"Inchidere terminal\n";this_thread::sleep_for(chrono::seconds(2));return 0;
-            case 7:backup();cout<<"Back-up creat\n\n";break;
-            case 8:golireFisier("date.txt");golireFisier("backup.txt");cout<<"resetare\n";this_thread::sleep_for(chrono::seconds(3));cout<<"Inchidere terminal\n";this_thread::sleep_for(chrono::seconds(2));return 0;
+            case 6:golireFisier("date.txt");cout<<"stergere ";for(int i=0;i<5;i++) {cout<<".";this_thread::sleep_for(chrono::seconds(1));}cout<<"\nToate datele corupte au fost sterse\n";this_thread::sleep_for(chrono::seconds(1));cout<<"Inchidere terminal\n";this_thread::sleep_for(chrono::seconds(2));return 0;
+            case 7:backup();cout<<"Backup creat\n\n";break;
+            case 8:golireFisier("date.txt");golireFisier("backup.txt");cout<<"resetare ";for(int i=0;i<5;i++) {cout<<".";this_thread::sleep_for(chrono::seconds(1));}cout<<"\nInchidere terminal\n";this_thread::sleep_for(chrono::seconds(2));return 0;
             default:cout<<"eroare: valoare gresita introdusa\n\n";break;
         }
     }
